@@ -1,0 +1,18 @@
+{
+  "name": "logpassport",
+  "version": "0.1.0",
+  "description": "Tells whether two photos show the same tree log, from its cut end.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node test/drawn.mjs",
+    "test:photos": "node test/photos.mjs",
+    "test:page": "node test/page.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}
