@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dfe5e1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>Logpassport</title>
+<meta name="description" content="Compare two photos of a cut log end and see whether they show the same log.">
+</head>
+<body>
+<header><h1>Logpassport</h1><p class="dim">Is it the same log? Compare two photos of the cut end. They stay on this device.</p></header>
+<main>
+  <div class="two pair">
+    <div><label class="slot" id="slot0"><canvas id="face0"></canvas><span>First photo</span><input type="file" id="file0" accept="image/*" aria-label="First photo"></label><button type="button" id="again0" hidden>Move circle</button></div>
+    <div><label class="slot" id="slot1"><canvas id="face1"></canvas><span>Second photo</span><input type="file" id="file1" accept="image/*" aria-label="Second photo"></label><button type="button" id="again1" hidden>Move circle</button></div>
+  </div>
+  <p id="hint">Stand straight in front of the cut end and let it fill the photo.</p>
+  <p id="error" role="alert" hidden></p>
+  <button type="button" id="compare" class="go big" disabled>Compare</button>
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="answer" tabindex="-1"></h2><p id="story"></p>
+    <div class="two" id="views"><canvas id="view0" role="img" aria-label="First log with the matching details marked"></canvas><canvas id="view1" role="img" aria-label="Second log, turned to match, with the same details marked"></canvas></div>
+    <p class="dim" id="proof">The second log is turned to lie like the first. Each yellow ring marks the same detail on both. Look for yourself.</p>
+  </section>
+</main>
+<footer><p>It only compares pictures. It can’t say where a log came from or whether it was cut legally.</p><p><a href="collect.html">Collect test photos</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
