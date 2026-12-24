@@ -2,6 +2,8 @@
 
 The cut end of a tree log works like a fingerprint. Photograph a log in the forest, photograph it again at the port, and the app says **same log**, **no match** or **can't tell**.
 
+**Try it:** https://said-17x.github.io/logpassport/
+
 <img src="readme.png" width="280" alt="The app comparing two photos of an oak log. It says Same log and marks the matching details on both.">
 
 *Real oak log, two phone photos taken with the phone turned. Photos: Longuetaud et al. 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped, with the app's marks added.*
