@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dfe5e1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>Test photos · Logpassport</title>
+</head>
+<body>
+<header><h1>Test photos</h1><p class="dim">About 10 cut branches or logs, 5 photos of each. They stay on this device until you save them.</p></header>
+<main>
+  <div class="logs" id="logs"></div>
+  <p id="next" aria-live="polite"></p>
+  <div class="two"><label class="button go">Take photo<input type="file" id="take" accept="image/*" capture="environment"></label><label class="button">Choose photos<input type="file" id="choose" accept="image/*" multiple></label></div>
+  <label class="check"><input type="checkbox" id="sawn">I sawed a slice off this end</label>
+  <p id="error" role="alert" hidden></p>
+  <ul class="photos" id="photos"></ul>
+  <p id="count"></p>
+  <div class="two"><button type="button" id="export" disabled>Save photo set</button><button type="button" id="wipe" disabled>Delete all</button></div>
+</main>
+<footer><p>Write the number on the bark of each piece, never on the cut end.</p><p><a href="./">Compare two photos</a></p></footer>
+<dialog id="sure" aria-labelledby="sure-title"><h2 id="sure-title"></h2><p id="sure-text"></p><div class="two"><button type="button" id="no">Keep</button><button type="button" id="yes" class="go">Delete</button></div></dialog>
+<script type="module" src="collect.js"></script>
+</body>
+</html>

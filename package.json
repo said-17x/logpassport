@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node serve.mjs",
     "test": "node test/drawn.mjs",
+    "test:papers": "node test/papers.mjs",
     "test:photos": "node test/photos.mjs",
     "test:page": "node test/page.mjs"
   },

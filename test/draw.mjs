@@ -19,7 +19,7 @@ export function log(seed, { cracks = 1, dirt = 0, dirtSeed = 1 } = {}) {
   };
 }
 /** Photographs a log end: { data, width, height, channels, ring }. */
-export function photo(face, seed, { turn = 0, tilt = 0, size = 640, noise = 0.02, light = 0.3 } = {}) {
+export function photo(face, seed, { turn = 0, tilt = 0, size = 480, noise = 0.02, light = 0.3 } = {}) {
   const R = dice(seed), out = new Uint8Array(size * size), bg = grain(seed + 77), big = size * 0.4, c = Math.cos(turn), s = Math.sin(turn), way = R() * 6.28, q = R() * 6.28, cq = Math.cos(q), sq = Math.sin(q), cx = size / 2 + (R() - 0.5) * 20, cy = size / 2 + (R() - 0.5) * 20;
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     let u = (x - cx) / big, v = (y - cy) / big; const e = u * cq + v * sq, f = (-u * sq + v * cq) / Math.cos(tilt), w = 1 + 0.15 * Math.sin(tilt) * f; u = (e * cq - f * sq) / w; v = (e * sq + f * cq) / w;

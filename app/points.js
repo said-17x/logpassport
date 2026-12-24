@@ -36,10 +36,17 @@ function blur(src, w, h, sigma) {
   return out;
 }
 
+/** A wide blur, worked out on a picture a quarter the size because nothing fine is left in it anyway. */
+function wide(src, sigma) {
+  const S = SIZE / 4, small = new Float32Array(S * S), out = new Float32Array(src.length); for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) small[(y >> 2) * S + (x >> 2)] += src[y * SIZE + x] / 16;
+  const b = blur(small, S, S, sigma / 4); for (let y = 0; y < SIZE; y++) { const Y = Math.min(S - 1.001, Math.max(0, (y + 0.5) / 4 - 0.5)), j = Y | 0, v = Y - j; for (let x = 0; x < SIZE; x++) { const X = Math.min(S - 1.001, Math.max(0, (x + 0.5) / 4 - 0.5)), i = X | 0, u = X - i, p = j * S + i; out[y * SIZE + x] = (b[p] * (1 - u) + b[p + 1] * u) * (1 - v) + (b[p + S] * (1 - u) + b[p + S + 1] * u) * v; } }
+  return out;
+}
+
 /** Evens out light and shade: takes away the local brightness and divides by the local contrast. */
 function even(g) {
-  const s = SIZE / 22, m = blur(g, SIZE, SIZE, s), q = new Float32Array(g.length); for (let i = 0; i < g.length; i++) q[i] = (g[i] - m[i]) ** 2;
-  const v = blur(q, SIZE, SIZE, s), out = new Float32Array(g.length); for (let i = 0; i < g.length; i++) out[i] = Math.max(-3, Math.min(3, (g[i] - m[i]) / (Math.sqrt(v[i]) + 0.012))) / 6;
+  const s = SIZE / 22, m = wide(g, s), q = new Float32Array(g.length); for (let i = 0; i < g.length; i++) q[i] = (g[i] - m[i]) ** 2;
+  const v = wide(q, s), out = new Float32Array(g.length); for (let i = 0; i < g.length; i++) out[i] = Math.max(-3, Math.min(3, (g[i] - m[i]) / (Math.sqrt(v[i]) + 0.012))) / 6;
   return out;
 }
 

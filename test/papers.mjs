@@ -1,0 +1,13 @@
+// Tries the matcher on real phone photos printed in three open research papers (CC BY 4.0, credits in the README).
+// The pictures (about 20 MB) are fetched once into data/papers, which is not part of the repository.
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { join } from 'node:path';
+import { every, line } from './every.mjs';
+const list = JSON.parse(readFileSync(new URL('./papers.json', import.meta.url))), dir = fileURLToPath(new URL('../data/papers/', import.meta.url)); mkdirSync(dir, { recursive: true });
+for (const [name, where] of Object.entries(list.figures)) { const to = join(dir, `${name}.png`); if (existsSync(to)) continue; const [paper, figure] = where.split(' '), [, a, b, c] = paper.match(/s?(\d+)-0?(\d+)-0*(\d+)-/); const r = await fetch(`https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs${paper}/MediaObjects/${a}_20${b}_${c}_Fig${figure}_HTML.png`); if (!r.ok) throw new Error(`${name}: ${r.status}`); writeFileSync(to, Buffer.from(await r.arrayBuffer())); console.log(`fetched ${name}`); }
+const photos = Object.entries(list.logs).flatMap(([log, figures]) => Object.entries(figures).flatMap(([f, all]) => all.map(([set, x, y, r], i) => ({ log, set, name: `${log}.${set}#${i + 1}`, file: join(dir, `${f}.png`), ring: { x, y, r } }))));
+const { pairs, read } = await every(photos), at = (p) => p.same && p.a.set !== p.b.set;
+console.log(`${photos.length} photos of ${Object.keys(list.logs).length} log ends. Across the circle they have ${Math.round(Math.min(...read.map((r) => r.detail)))} to ${Math.round(Math.max(...read.map((r) => r.detail)))} real pixels, and ${Math.min(...read.map((r) => r.n))} to ${Math.max(...read.map((r) => r.n))} details.\n`);
+console.log(line('SAME LOG, same day', pairs.filter((p) => p.same && !at(p)))); const cut = (p) => /cut/.test(p.a.set + p.b.set);
+console.log(line('SAME LOG, later or changed', pairs.filter((p) => at(p) && !cut(p)))); console.log(line('SAME LOG, end sawn off between', pairs.filter((p) => at(p) && cut(p)))); console.log(line('DIFFERENT LOGS', pairs.filter((p) => !p.same)));
+console.log('\nLater or changed, log by log:'); const by = {}; for (const p of pairs.filter(at)) (by[`${p.a.log}: ${p.a.set} with ${p.b.set}${list.later[`${p.a.log}.${p.b.set}`] ?? list.later[p.a.log] ? ` (${list.later[`${p.a.log}.${p.b.set}`] ?? list.later[p.a.log]})` : ''}`] ??= []).push(p); for (const k in by) console.log('  ' + line(k, by[k]));
+console.log('\nHighest scores between different logs:'); for (const p of pairs.filter((p) => !p.same).sort((a, b) => b.score - a.score).slice(0, 6)) console.log(`  ${p.score.toFixed(2)}  ${p.a.name} and ${p.b.name}`);
